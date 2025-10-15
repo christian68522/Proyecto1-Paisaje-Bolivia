@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial;background:#87ceeb}
+.scene{width:100%;min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#87ceeb 0%, #93d0ff 50%, #7ec38f 100%);}
+
+.sky{position:absolute;left:0;right:0;top:0;height:55vh;overflow:visible}
+.sun{position:absolute;left:12%;top:8%;width:100px;height:100px;border-radius:50%;background:radial-gradient(#fff8a8,#ffd54d 60%,#ffb300);box-shadow:0 0 60px rgba(255,180,0,0.6);animation:dayNight 90s linear infinite, sunRotate 18s linear infinite}
+.moon{position:absolute;left:80%;top:10%;width:80px;height:80px;border-radius:50%;background:radial-gradient(#ffffff,#cbd3df);box-shadow:0 0 20px rgba(200,210,220,0.6);opacity:0;transform:scale(0.9);animation:moonAppear 90s linear infinite, moonRotate 30s linear infinite}
+
+.clouds{position:absolute;left:0;right:0;top:6%;height:120px;pointer-events:none}
+.cloud{position:absolute;background:#ffffff;border-radius:50%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.08));}
+.cloud.c1{width:220px;height:60px;left:-30%;top:10%;animation:cloudMove 70s linear infinite}
+.cloud.c2{width:140px;height:44px;left:-10%;top:30%;opacity:0.95;animation:cloudMove 62s linear infinite}
+.cloud.c3{width:180px;height:50px;left:-50%;top:18%;animation:cloudMove 86s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:80px;height:80px;left:30px;top:-36px}
+.cloud:after{width:60px;height:60px;left:120px;top:-26px}
+
+.birds{position:absolute;left:0;right:0;top:15%;height:200px;pointer-events:none}
+.bird{position:absolute;width:56px;height:28px;transform-origin:28px 14px;animation:birdFly 16s linear infinite}
+.bird:before,.bird:after{content:"";position:absolute;width:24px;height:8px;background:transparent;border-top:5px solid #222;border-radius:50%;transform-origin:12px 4px}
+.bird:before{transform:translate(0,6px) rotate(-18deg);animation:wingFlap 0.6s ease-in-out infinite}
+.bird:after{transform:translate(28px,6px) rotate(18deg);animation:wingFlapRev 0.6s ease-in-out infinite}
+.b1{left:-10%;top:35%;animation-delay:0s}
+.b2{left:-20%;top:22%;animation-delay:2s}
+.b3{left:-5%;top:50%;animation-delay:4s}
+
+.mountains{position:absolute;left:0;right:0;top:28vh;height:40vh;pointer-events:none}
+.mountain{position:absolute;bottom:0;width:0;height:0;border-left:200px solid transparent;border-right:200px solid transparent;border-bottom:200px solid #6b8f5a;}
+.m1{left:8%;border-bottom-color:#6b8f5a;border-left-width:140px;border-right-width:140px;border-bottom-width:260px}
+.m2{left:38%;border-bottom-color:#56794a;border-left-width:200px;border-right-width:200px;border-bottom-width:320px}
+.m3{left:68%;border-bottom-color:#5f8a51;border-left-width:160px;border-right-width:160px;border-bottom-width:280px}
+.mountain:after{content:"";position:absolute;left:50%;top:18%;transform:translateX(-50%) rotate(-25deg);width:0;height:0;border-left:0 solid transparent;border-right:0 solid transparent;border-bottom:70px solid rgba(255,255,255,0.18)}
+
+.ground{position:relative;z-index:4;margin-top:48vh;height:52vh;background:linear-gradient(#7ec971 0%,#5db055 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6vh}
+
+.river{position:absolute;left:0;right:0;bottom:0;height:26vh;display:flex;align-items:flex-end;justify-content:center;z-index:2}
+.water{width:70%;height:10vh;background:linear-gradient(180deg,#6cc0ff,#2d9cff);border-radius:50% 50% 0 0/60% 60% 0 0;opacity:0.95;transform:translateY(30%);animation:riverFlow 8s linear infinite}
+.water.reflection{position:absolute;bottom:4vh;opacity:0.15;filter:blur(4px);animation:riverFlow 8s linear infinite reverse}
+
+.house{position:relative;width:220px;height:170px;background:transparent;z-index:6;transition:transform .25s ease;cursor:pointer}
+.house:focus,.house:hover{transform:translateY(-8px) scale(1.02)}
+.house .roof{position:absolute;left:50%;transform:translateX(-50%);bottom:56%;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:80px solid #a43f2a;box-shadow:0 6px 0 rgba(0,0,0,0.08)}
+.house .body{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:160px;height:110px;background:#f6e6d6;border:6px solid #caa68a;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:12px}
+.door{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:36px;height:58px;background:#6b4227;border-radius:4px;box-shadow:inset -3px 0 0 rgba(0,0,0,0.08)}
+.window{position:absolute;width:34px;height:30px;background:linear-gradient(#fffecb,#e6f7ff);border:4px solid #c2d7e6;border-radius:3px}
+.w1{left:18px;top:18px}
+.w2{right:18px;top:18px}
+
+.house:hover .window{box-shadow:0 0 16px rgba(180,230,255,0.7);transform:translateY(-2px)}
+
+.trees{position:absolute;left:8%;right:8%;bottom:12vh;z-index:5;display:flex;gap:28px;justify-content:center;align-items:flex-end}
+.tree{width:72px;height:120px;position:relative;transition:transform .25s ease}
+.tree .trunk{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:18px;height:40px;background:#8b5a36;border-radius:4px}
+.tree .foliage{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:64px solid #2e7d32}
+.tree:hover{transform:translateY(-6px) scale(1.03)}
+
+.credits{position:fixed;left:8px;bottom:8px;font-size:12px;color:rgba(0,0,0,0.6)}
+
+@keyframes cloudMove{from{transform:translateX(-30vw)}to{transform:translateX(140vw)}}
+@keyframes birdFly{0%{transform:translateX(-20vw) translateY(0) rotate(0) scale(0.95)}30%{transform:translateX(30vw) translateY(-4vh) rotate(-6deg) scale(1)}60%{transform:translateX(70vw) translateY(-10vh) rotate(6deg) scale(1)}100%{transform:translateX(140vw) translateY(0) rotate(0) scale(0.95)}}
+@keyframes dayNight{0%{opacity:1;transform:translateY(0) scale(1)}45%{opacity:1}50%{opacity:0;transform:translateY(-30px) scale(0.9)}100%{opacity:1}}
+@keyframes moonAppear{0%{opacity:0;transform:translateY(20px) scale(0.8)}45%{opacity:0}50%{opacity:1;transform:translateY(0) scale(1)}95%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(0.95)}}
+@keyframes riverFlow{0%{transform:translateX(0) translateY(30%)}50%{transform:translateX(-8%) translateY(36%)}100%{transform:translateX(0) translateY(30%)}}
+
+@keyframes sunRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes moonRotate{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+
+@keyframes wingFlap{0%{transform:translate(0,6px) rotate(-18deg)}50%{transform:translate(0,2px) rotate(-40deg)}100%{transform:translate(0,6px) rotate(-18deg)}}
+@keyframes wingFlapRev{0%{transform:translate(28px,6px) rotate(18deg)}50%{transform:translate(28px,2px) rotate(40deg)}100%{transform:translate(28px,6px) rotate(18deg)}}
+
+@keyframes skyTint{0%{background:linear-gradient(#87ceeb 0%, #93d0ff 50%, #7ec38f 100%)}50%{background:linear-gradient(#0b1b3a 0%, #132b4a 50%, #0f2b1f 100%)}100%{background:linear-gradient(#87ceeb 0%, #93d0ff 50%, #7ec38f 100%)}}
+.scene{animation:skyTint 60s linear infinite}
+
+@media (prefers-reduced-motion:reduce){
+	.cloud,.bird,.water,.scene,.sun,.moon{animation:none}
+}
